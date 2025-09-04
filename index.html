@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amostra Cultural</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5e81ac;
+            --secondary: #000000;
+            --background: #f7fafc;
+            --card: #fff;
+            --accent: #eceff4;
+            --text: #2e3440;
+            --highlight: #81a1c1;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: var(--card);
+            box-shadow: 0 2px 8px rgba(94,129,172,0.07);
+            z-index: 100;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        .nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.2s;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+        .nav a.active, .nav a:hover {
+            background: var(--accent);
+            color: var(--highlight);
+        }
+        main {
+            padding-top: 80px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero {
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(94,129,172,0.08);
+        }
+        .btn-primary:hover {
+            background: var(--highlight);
+        }
+        .btn-secondary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 2px 8px rgba(94,129,172,0.07);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: box-shadow 0.2s, transform 0.2s;
+            border: 2px solid transparent;
+        }
+        .card:hover, .card.active {
+            box-shadow: 0 4px 16px rgba(94,129,172,0.13);
+            border-color: var(--primary);
+            transform: translateY(-4px) scale(1.03);
+        }
+        .card i {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 0.7rem;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        .card-desc {
+            font-size: 0.98rem;
+            color: var(--text);
+        }
+        .section {
+            display: none;
+            background: var(--accent);
+            border-radius: 14px;
+            padding: 2rem 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(94,129,172,0.07);
+            animation: fadeIn 0.4s;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        footer {
+            background: var(--card);
+            margin-top: 3rem;
+            padding: 1.2rem 0;
+            text-align: center;
+            box-shadow: 0 -2px 8px rgba(94,129,172,0.07);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        .footer-text {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+        }
+        .social-icons a {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            transition: color 0.2s;
+        }
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 900px) {
+            .cards { grid-template-columns: repeat(2, 1fr);}
+        }
+        @media (max-width: 600px) {
+            .cards { grid-template-columns: 1fr;}
+            .hero h1 { font-size: 2rem;}
+            main { padding: 80px 1rem 0 1rem;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <a href="#" data-section="inicio" class="active">Início</a>
+            <a href="#" data-section="zeolita">Zeólita</a>
+            <a href="#" data-section="filtro">Filtro de Barro</a>
+            <a href="#" data-section="projeto">Sobre o Projeto</a>
+            <a href="#" data-section="elshadai">Cidade El Shadai</a>
+        </nav>
+    </header>
+    <main>
+        <section id="inicio" class="section active">
+            <div class="hero">
+                <h1>Amostra Cultural</h1>
+                <p>Explorando tecnologias sustentáveis e iniciativas culturais que transformam pessoas.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('projeto')">Conheça a Amostra</button>
+                    <button class="btn btn-secondary" onclick="showSection('tecnologias')">Sobre a Escolha</button>
+                </div>
+            </div>
+            <div class="cards">
+                <div class="card" onclick="showSection('zeolita')">
+                    <i class="fa-solid fa-gem"></i>
+                    <div class="card-title">Zeólita</div>
+                    <div class="card-desc">Tecnologia natural de filtração com propriedades únicas para purificação de água.</div>
+                </div>
+                <div class="card" onclick="showSection('filtro')">
+                    <i class="fa-solid fa-jug-detergent"></i>
+                    <div class="card-title">Filtro de Barro</div>
+                    <div class="card-desc">Solução tradicional e sustentável para tratamento de água com materiais locais.</div>
+                </div>
+                <div class="card" onclick="showSection('projeto')">
+                    <i class="fa-solid fa-people-group"></i>
+                    <div class="card-title">Sobre o Projeto</div>
+                    <div class="card-desc">Descubra mais sobre o porquê deste projeto.</div>
+                </div>
+                <div class="card" onclick="showSection('elshadai')">
+                    <i class="fa-solid fa-city"></i>
+                    <div class="card-title">Cidade El Shadai</div>
+                    <div class="card-desc">A escola da amostra cultural!</div>
+                </div>
+            </div>
+        </section>
+        <section id="zeolita" class="section">
+            <h2>Zeólita</h2>
+            <p>
+                A zeólita é um mineral de origem natural, formado principalmente por alumínio, silício e oxigênio, que apresenta uma estrutura cristalina altamente porosa. Essas características permitem que ela atue como um eficiente agente de filtração e purificação da água, sendo capaz de reter impurezas, metais pesados e compostos tóxicos. Além de sua aplicação no tratamento de água, a zeólita também é utilizada em processos industriais, na agricultura e até na medicina, devido às suas propriedades de troca iônica e absorção seletiva. Sua capacidade de remover odores, bactérias e substâncias nocivas a torna uma alternativa sustentável e de baixo custo em comparação com outras tecnologias convencionais. No campo ambiental, contribui significativamente para a preservação dos recursos hídricos e a melhoria da qualidade de vida de comunidades que dependem de fontes naturais de água. A durabilidade e a eficiência desse mineral reforçam sua relevância como solução tecnológica sustentável. Assim, a zeólita não apenas simboliza inovação, mas também fortalece a integração entre ciência, meio ambiente e bem-estar social.
+                <br><br>
+                <img src="https://i.etsystatic.com/29200948/r/il/24a998/3776403015/il_570xN.3776403015_e0j1.jpg" alt="Zeólita">
+            </p>
+        </section>
+        <section id="filtro" class="section">
+            <h2>Filtro de Barro</h2>
+            <p>
+                O filtro de barro é uma tecnologia tradicional brasileira reconhecida por sua simplicidade, eficiência e sustentabilidade no tratamento da água. Produzido artesanalmente com argila e elementos naturais, ele possui poros microscópicos capazes de reter impurezas, partículas sólidas e microrganismos nocivos à saúde. Sua estrutura favorece o resfriamento natural da água, proporcionando frescor sem a necessidade de energia elétrica. Além de ser acessível economicamente, o filtro de barro contribui para a preservação ambiental ao dispensar o uso de produtos químicos no processo de purificação. Estudos comprovam que seu desempenho é comparável a sistemas modernos de filtração, destacando-o como uma solução de alta confiabilidade. Em muitas comunidades, ele representa não apenas um recurso técnico, mas também um patrimônio cultural que atravessa gerações. Dessa forma, o filtro de barro se mantém como um símbolo de tradição, sustentabilidade e qualidade de vida, unindo conhecimento popular a benefícios concretos para a saúde pública.
+                <br><br>
+                <img src="https://www.blog.purific.com.br/wp-content/uploads/2021/12/filtro-de-barro-purific.png" alt="Filtro de Barro">
+            </p>
+        </section>
+        <section id="projeto" class="section">
+            <h2>Sobre o Projeto</h2>
+            <p>
+                A Amostra Cultural surge como uma iniciativa voltada à valorização da água e de tecnologias sustentáveis que asseguram sua qualidade para o consumo humano. Considerando que o corpo humano é constituído majoritariamente por água, torna-se essencial compreender sua relevância e adotar práticas que promovam o uso consciente e seguro desse recurso. A proposta do projeto busca unir tradição e inovação, apresentando soluções acessíveis e eficazes que contribuem para a saúde coletiva e a preservação ambiental. Ao explorar alternativas naturais de filtração e tratamento da água, a Amostra Cultural reforça a importância da prevenção de doenças de veiculação hídrica, promovendo maior qualidade de vida. Além disso, o projeto incentiva a reflexão sobre a relação entre comunidades, recursos naturais e cultura, fortalecendo vínculos de identidade e pertencimento.
+                <br><br>
+                Mais do que uma exposição, a Amostra se configura como um espaço de diálogo e aprendizado, em que ciência, cultura e comunidade se encontram para pensar juntos um futuro mais saudável e sustentável. Dessa forma, o projeto fortalece o compromisso com a vida, evidenciando que cuidar da água é também cuidar das pessoas.
+            </p>
+        </section>
+        <section id="elshadai" class="section">
+            <h2>Cidade El Shadai</h2>
+            <p>
+                <a href="https://www.cidadeelshadai.com.br" target="_blank">Clique aqui para acessar o site da Cidade El Shadai!</a>
+        </section>
+        <section id="tecnologias" class="section">
+            <h2>Qual o motivo da escolha?</h2>
+            <p>
+                O projeto desenvolvido pelo 9º B tem como objetivo principal unir conhecimento científico e prática social por meio de duas iniciativas que caminham lado a lado: a zeólita e o filtro de barro. Essas duas propostas, embora possam ser vistas de forma independente, tornam-se muito mais relevantes e eficazes quando analisadas em conjunto, uma vez que se complementam e se fortalecem mutuamente, criando um sistema simples, sustentável e acessível de purificação da água.
+<br><br>
+A zeólita é um mineral de origem natural, formado principalmente por alumínio, silício e oxigênio, que possui uma estrutura cristalina altamente porosa. Essa característica faz dela um poderoso agente de filtração, capaz de reter impurezas, metais pesados e compostos tóxicos, funcionando como uma barreira inicial que prepara a água para os próximos estágios de purificação. Em muitas pesquisas científicas, a zeólita já demonstrou seu potencial de transformar a qualidade da água, tornando-a mais limpa, saudável e adequada ao consumo humano.
+<br><br>
+Por outro lado, o filtro de barro é uma tecnologia tradicional, presente em muitos lares brasileiros há décadas, reconhecido por sua simplicidade, resistência e eficiência. Ele não apenas mantém a água fresca, devido às propriedades naturais do barro, como também age como uma segunda etapa do processo de purificação, refinando ainda mais o resultado final. Enquanto a zeólita atua na retenção de substâncias indesejáveis, o filtro de barro garante o armazenamento e a filtragem contínua, entregando uma água de qualidade superior para quem a consome.
+<br><br>
+Quando unimos essas duas soluções, percebemos como a ciência pode dialogar com a tradição: o conhecimento moderno, representado pela zeólita, e o saber popular, representado pelo filtro de barro, se encontram em uma proposta prática, sustentável e de grande impacto para a vida cotidiana. Esse encontro mostra que a inovação não significa abandonar o que já existe, mas sim aprimorar e fortalecer práticas que ainda têm muito valor.
+<br><br>
+No entanto, para que esse projeto atinja seu verdadeiro potencial, é essencial contar com o apoio e a colaboração de todos. A participação da turma, dos professores e da comunidade é o que garante não apenas a montagem e o funcionamento correto do sistema, mas também a compreensão mais ampla da importância da água limpa e do papel que cada um pode desempenhar na busca por soluções sustentáveis.
+<br><br>
+Assim, o projeto do 9º B vai muito além de uma simples experiência escolar. Ele representa um exemplo de como a união entre ciência, tradição e cooperação coletiva pode trazer resultados reais e significativos. Mais do que falar sobre purificação da água, buscamos mostrar, na prática, que pequenas ações podem gerar grandes transformações, e que quando trabalhamos juntos, conseguimos construir algo muito maior do que cada um faria sozinho.
+            </p>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-text">
+            Feito por João Gustavo e Gabriel Gonçalves © 2025
+        </div>
+        <div class="social-icons">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+    <script>
+        const navLinks = document.querySelectorAll('.nav a');
+        const sections = document.querySelectorAll('.section');
+        function showSection(id) {
+            sections.forEach(sec => {
+                sec.classList.toggle('active', sec.id === id);
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.section === id);
+            });
+            // Volta ao topo ao trocar de seção
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                showSection(link.dataset.section);
+            });
+        });
+    </script>
+</body>
+</html></section></div>
